@@ -71,18 +71,17 @@ propre page, avec les questions que posent vraiment les clients.
 
 ```mermaid
 flowchart LR
-    V([Visiteur]) --> C[Caddy<br/>https et routage]
-    G([Gérant, agence]) --> C
-    C --> S[(Pages HTML<br/>une version par publication)]
-    C --> A[Application<br/>d'administration]
-    C --> F[Fonctions Deno<br/>demandes, rendez-vous, réservations]
-    A --> F
-    F --> D[(PostgreSQL<br/>règles et permissions en SQL)]
-    F -- « Publier » --> P[Service de publication<br/>prérendu React]
+    V(["Visiteur"]) --> C["Caddy<br/>https et routage"]
+    G(["Gérant, agence"]) --> C
+    C --> S[("Pages HTML<br/>une version par publication")]
+    C --> A["Application d'administration"]
+    C --> F["Fonctions Deno<br/>demandes, rendez-vous, réservations"]
+    F --> D[("PostgreSQL<br/>règles et permissions en SQL")]
+    F -->|Publier| P["Service de publication<br/>prérendu React"]
     D --> P
     P --> S
-    F --> M[Serveur d'e-mails]
-    F -. page de paiement .-> X[Prestataire de paiement]
+    F --> M["Serveur d'e-mails"]
+    F -.->|page de paiement| X["Prestataire de paiement"]
 ```
 
 | Partie | Choix | Pourquoi |

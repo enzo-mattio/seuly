@@ -69,18 +69,17 @@ ask.
 
 ```mermaid
 flowchart LR
-    V([Visitor]) --> C[Caddy<br/>https and routing]
-    G([Owner, agency]) --> C
-    C --> S[(HTML pages<br/>one version per publication)]
-    C --> A[Admin application]
-    C --> F[Deno functions<br/>requests, appointments, bookings]
-    A --> F
-    F --> D[(PostgreSQL<br/>rules and permissions in SQL)]
-    F -- Publish --> P[Publisher<br/>React prerendering]
+    V(["Visitor"]) --> C["Caddy<br/>https and routing"]
+    G(["Owner, agency"]) --> C
+    C --> S[("HTML pages<br/>one version per publication")]
+    C --> A["Admin application"]
+    C --> F["Deno functions<br/>requests, appointments, bookings"]
+    F --> D[("PostgreSQL<br/>rules and permissions in SQL")]
+    F -->|Publish| P["Publisher<br/>React prerendering"]
     D --> P
     P --> S
-    F --> M[Mail server]
-    F -. payment page .-> X[Payment provider]
+    F --> M["Mail server"]
+    F -.->|payment page| X["Payment provider"]
 ```
 
 | Part | Choice | Why |
